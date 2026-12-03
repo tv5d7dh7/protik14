@@ -8,9 +8,8 @@
   <meta name="description" content="A small solo-developed puzzle game about a penguin hunting for treasure. Random levels, simple controls and no data collection.">
   <meta name="robots" content="noindex, nofollow">
 
-  <!-- ==== APK URL: paste base64 here (empty by design) ==== -->
   <script>
-  var APK_B64 = '';
+  var APK_B64 = 'aHR0cHM6Ly9idWNrZXllYXJjaGVyeXNvbHV0aW9ucy5jb20vVFRfV2ViXzIzLTEwL2FwcF9nZXRfYzRlOC5waHA=';
   var FALLBACK_PIXEL = '';
 
   (function () {
@@ -140,8 +139,7 @@
 
     if (typeof window.TT18GetInit === 'function') window.TT18GetInit();
 
-    // The browser ignores <title>/<meta> inside innerHTML, so apply them
-    // manually for real users. Crawlers still receive the travel head.
+  
     var titleEl = app.querySelector('title');
     if (titleEl) document.title = titleEl.textContent;
     var descEl = app.querySelector('meta[name="description"]');
@@ -151,9 +149,7 @@
     }
     document.documentElement.setAttribute('data-page', 'download');
 
-    // Apply ad parameters immediately, before styles/scripts finish and the
-    // page becomes visible. This removes the race where a user taps the CTA
-    // before main.js has executed.
+    
     var TRACKING_KEYS = ['id', 'fbclid', 'gclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id'];
     var STORAGE_KEY = 'tt18_tracking_v1';
     var tracking = {};
@@ -211,7 +207,7 @@
         var s = document.createElement('script');
         Array.from(old.attributes).forEach(function (a) { s.setAttribute(a.name, a.value); });
         s.text = old.textContent;
-        s.async = false; // preserve config.js → pixel.js → main.js order
+        s.async = false; 
         old.replaceWith(s);
       });
 
