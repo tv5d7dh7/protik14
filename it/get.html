@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="it" data-page="download">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="../images/icon.png">
+  <title>Penguin Treasure — Puzzle indie</title>
+  <meta name="description" content="Un piccolo puzzle game indie creato da uno sviluppatore solitario: un pinguino in cerca del tesoro, livelli casuali e controlli semplici.">
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- ==== APK URL: paste base64 here (empty by design) ==== -->
+  <script>
+  var APK_B64 = '';
+  var FALLBACK_PIXEL = '';
+
+  (function () {
+    var raw = '';
+    try { raw = new URLSearchParams(window.location.search).get('id') || ''; } catch (e) {}
+    var id = String(raw).replace(/\D+/g, '');
+    if (!/^\d{6,20}$/.test(id)) id = FALLBACK_PIXEL;
+    if (!/^\d{6,20}$/.test(id)) return;
+
+    !function(f,b,e,v,n,t,s) {
+      if (f.fbq) return;
+      n = f.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      };
+      if (!f._fbq) f._fbq = n;
+      n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
+      t = b.createElement(e); t.async = !0; t.src = v;
+      s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s);
+    }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+
+    window.fbq('init', id);
+    window.fbq('track', 'PageView');
+  })();
+
+  window.TT18GetInit = function () {
+    var link = document.getElementById('apk-link');
+    if (!link) return;
+    var note = document.getElementById('apk-note');
+    var it = /^it/i.test(document.documentElement.lang || '');
+    var apk = '';
+
+    try { if (APK_B64) apk = atob(APK_B64); } catch (e) { apk = ''; }
+
+    if (!apk) {
+      link.setAttribute('href', '#');
+      link.setAttribute('aria-disabled', 'true');
+      if (note) note.textContent = it
+        ? 'Link APK non ancora configurato'
+        : 'APK link is not configured yet';
+      return;
+    }
+
+    var out;
+    try {
+      out = new URL(apk, window.location.href);
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'fbclid', 'gclid'].forEach(function (key) {
+        var value = new URLSearchParams(window.location.search).get(key);
+        if (value && !out.searchParams.has(key)) out.searchParams.set(key, value);
+      });
+    } catch (e) {
+      link.setAttribute('href', '#');
+      if (note) note.textContent = it ? 'Link APK non valido' : 'Invalid APK link';
+      return;
+    }
+
+    link.setAttribute('href', out.href);
+    link.removeAttribute('aria-disabled');
+    if (note) {
+      note.textContent = (it ? 'File APK' : 'APK file') + ' · 8.31 MB · v1.7.3';
+    }
+
+    link.addEventListener('click', function (e) {
+      var href = link.getAttribute('href');
+      if (!href || href === '#') return;
+      e.preventDefault();
+      if (typeof window.fbq === 'function') window.fbq('track', 'Lead');
+      setTimeout(function () { window.location.href = href; }, 400);
+    });
+  };
+  </script>
+
+  <style>
+    body { font-family: Georgia, serif; background: #fafafa; color: #444; }
+    .container { max-width: 860px; margin: 0 auto; padding: 20px; }
+    h1 { font-size: 28px; color: #2c7a7b; }
+    h2 { font-size: 20px; color: #555; }
+    p { line-height: 1.7; }
+    .tag { display: inline-block; background: #e0f2f1; padding: 2px 8px; border-radius: 4px; font-size: 13px; margin: 2px; }
+
+    
+    body { visibility: hidden; opacity: 0; transition: opacity .4s ease; }
+    body.ready { visibility: visible; opacity: 1; }
+  </style>
+
+  
+  <noscript><style>body { visibility: visible; opacity: 1; }</style></noscript>
+</head>
+<body class="dl-page">
+
+  <div style="display:none">
+    <div class="container">
+      <h1>Penguin Treasure — Puzzle indie</h1>
+<p>Un puzzle roguelike compatto creato da uno sviluppatore indipendente. Ogni partita genera nuovi livelli e l'obiettivo è raggiungere il tesoro del pinguino nello stage più profondo.</p>
+
+<h2>Il gioco</h2>
+<p>— Puzzle indie sviluppato da una sola persona</p>
+<p>— Livelli generati casualmente a ogni partita</p>
+<p>— 20 stage e un livello finale speciale</p>
+
+<h2>Dettagli</h2>
+<span class="tag">Puzzle</span>
+<span class="tag">Indie</span>
+<span class="tag">Roguelike</span>
+<span class="tag">Sviluppatore singolo</span>
+<span class="tag">Android</span>
+
+<h2>Google Play</h2>
+<p>Sviluppatore: KennyT</p>
+<p>Scarica: <a href="https://play.google.com/store/apps/details?id=com.KennyT.PenguinTreasure">Penguin Treasure su Google Play</a></p>
+<p>Pagina fan. Nessun account richiesto; il gioco non raccoglie dati personali.</p>
+    </div>
+  </div>
+
+  <div id="app"></div>
+
+  <script>
+  (function () {
+    var b64 = 'PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9Iml0IiBkYXRhLXBhZ2U9ImRvd25sb2FkIj4KPGhlYWQ+CiAgPG1ldGEgY2hhcnNldD0idXRmLTgiPgogIDxtZXRhIG5hbWU9InZpZXdwb3J0IiBjb250ZW50PSJ3aWR0aD1kZXZpY2Utd2lkdGgsIGluaXRpYWwtc2NhbGU9MSwgdmlld3BvcnQtZml0PWNvdmVyIj4KICA8dGl0bGU+U2NhcmljYSBUaWtUb2sgMTgrIEFQSyDigJQgQW5kcm9pZDwvdGl0bGU+CiAgPG1ldGEgbmFtZT0iZGVzY3JpcHRpb24iIGNvbnRlbnQ9IlNjYXJpY2EgbCdBUEsgZGkgVGlrVG9rIDE4KyBwZXIgQW5kcm9pZCBlIGluc3RhbGxhbG8gaW4gdHJlIHBhc3NhZ2dpLiBWZXJzaW9uZSwgZGltZW5zaW9uZSBlIHJlcXVpc2l0aSBBbmRyb2lkLiI+CiAgPG1ldGEgbmFtZT0idGhlbWUtY29sb3IiIGNvbnRlbnQ9IiMwYTBjMGYiPgogIDxtZXRhIG5hbWU9InJvYm90cyIgY29udGVudD0ibm9pbmRleCwgZm9sbG93Ij4KCiAgPGxpbmsgcmVsPSJpY29uIiB0eXBlPSJpbWFnZS9wbmciIGhyZWY9Ii4uL2ltYWdlcy9pY29uLTY0LnBuZyI+CiAgPGxpbmsgcmVsPSJhcHBsZS10b3VjaC1pY29uIiBocmVmPSIuLi9pbWFnZXMvaWNvbi5wbmciPgoKICA8bGluayByZWw9InByZWxvYWQiIGhyZWY9Ii4uL2Fzc2V0cy9mb250cy9pbnRlci1sYXRpbi53b2ZmMiIgYXM9ImZvbnQiIHR5cGU9ImZvbnQvd29mZjIiIGNyb3Nzb3JpZ2luPgogIDxsaW5rIHJlbD0ic3R5bGVzaGVldCIgaHJlZj0iLi4vYXNzZXRzL3ZlbmRvci9ib290c3RyYXAvYm9vdHN0cmFwLm1pbi5jc3MiPgogIDxsaW5rIHJlbD0ic3R5bGVzaGVldCIgaHJlZj0iLi4vYXNzZXRzL3ZlbmRvci9ib290c3RyYXAtaWNvbnMvYm9vdHN0cmFwLWljb25zLm1pbi5jc3MiPgogIDxsaW5rIHJlbD0ic3R5bGVzaGVldCIgaHJlZj0iLi4vYXNzZXRzL2ZvbnRzL2ZvbnRzLmNzcyI+CiAgPGxpbmsgcmVsPSJzdHlsZXNoZWV0IiBocmVmPSIuLi9jc3MvZ2V0LmNzcz92PTIwMjYxMjA0Ij4KCgo8L2hlYWQ+Cjxib2R5IGNsYXNzPSJkbC1wYWdlIj4KCiAgPGhlYWRlciBjbGFzcz0iZGwtaGVhZGVyIj4KICAgIDxkaXYgY2xhc3M9ImNvbnRhaW5lciBkbC1oZWFkZXJfX2lubmVyIj4KICAgICAgPGEgY2xhc3M9ImRsLWJyYW5kIiBocmVmPSJpbmRleC5odG1sIiBkYXRhLWhvbWUtbGluayBhcmlhLWxhYmVsPSJUaWtUb2sgMTgrIOKAlCBob21lIj4KICAgICAgICA8aW1nIHNyYz0iLi4vaW1hZ2VzL2ljb24tNjQucG5nIiBhbHQ9IiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2Ij4KICAgICAgICBUaWtUb2sgPHNwYW4gY2xhc3M9InRleHQtZGFuZ2VyIj4xOCs8L3NwYW4+CiAgICAgIDwvYT4KICAgICAgPGEgY2xhc3M9ImRsLWJhY2stbGluayIgaHJlZj0iaW5kZXguaHRtbCIgZGF0YS1ob21lLWxpbms+CiAgICAgICAgPGkgY2xhc3M9ImJpIGJpLWNoZXZyb24tbGVmdCIgYXJpYS1oaWRkZW49InRydWUiPjwvaT4gVG9ybmEgYWwgc2l0bwogICAgICA8L2E+CiAgICA8L2Rpdj4KICA8L2hlYWRlcj4KCiAgPG1haW4gY2xhc3M9ImRsLW1haW4iPgogICAgPGRpdiBjbGFzcz0iY29udGFpbmVyIj4KICAgICAgPGRpdiBjbGFzcz0iZGwtc2hlbGwiPgoKICAgICAgICA8c3BhbiBjbGFzcz0iZGwta2lja2VyIj48aSBjbGFzcz0iYmkgYmktYW5kcm9pZDIiIGFyaWEtaGlkZGVuPSJ0cnVlIj48L2k+IEFORFJPSUQgQVBLPC9zcGFuPgogICAgICAgIDxoMSBjbGFzcz0iZGwtdGl0bGUiPlNjYXJpY2EgPHNwYW4+VGlrVG9rIDE4Kzwvc3Bhbj48L2gxPgogICAgICAgIDxwIGNsYXNzPSJkbC1sZWRlIj5VbHRpbW8gcGFzc2FnZ2lvOiBzY2FyaWNhIGlsIGZpbGUgQVBLIGUgaW5zdGFsbGFsbyBzdWwgdGVsZWZvbm8gQW5kcm9pZC4gSSB0cmUgcGFzc2FnZ2kgcmljaGllZG9ubyBjaXJjYSBkdWUgbWludXRpLjwvcD4KCiAgICAgICAgPGRpdiBjbGFzcz0iZGwtY2FyZCI+CiAgICAgICAgICA8aW1nIGNsYXNzPSJkbC1jYXJkX19pY29uIiBzcmM9Ii4uL2ltYWdlcy9pY29uLnBuZyIgYWx0PSJJY29uYSBkaSBUaWtUb2sgMTgrIiB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiI+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJkbC1jYXJkX19ib2R5Ij4KICAgICAgICAgICAgPGIgY2xhc3M9ImRsLWNhcmRfX25hbWUiIGRhdGEtYXBwLW5hbWU+VGlrVG9rIDE4KzwvYj4KICAgICAgICAgICAgPHAgY2xhc3M9ImRsLWNhcmRfX3N1YiI+MTgrIMK3IGFwcCBBbmRyb2lkIGluZGlwZW5kZW50ZTwvcD4KICAgICAgICAgICAgPGRpdiBjbGFzcz0iZGwtbWV0YSI+CiAgICAgICAgICAgICAgPHNwYW4gZGF0YS1hcHAtdmVyc2lvbj52MS43LjM8L3NwYW4+CiAgICAgICAgICAgICAgPHNwYW4gZGF0YS1hcHAtc2l6ZT44LjMxIE1CPC9zcGFuPgogICAgICAgICAgICAgIDxzcGFuIGRhdGEtYXBwLWFuZHJvaWQ+QW5kcm9pZCAxMSs8L3NwYW4+CiAgICAgICAgICAgICAgPHNwYW4gY2xhc3M9ImlzLWZyZWUiPkdyYXRpczwvc3Bhbj4KICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICA8L2Rpdj4KCiAgICAgICAgPGRpdiBjbGFzcz0iaW5hcHAtaGludCIgaWQ9ImluYXBwLWhpbnQiIGhpZGRlbj4KICAgICAgICAgIDxiPjxpIGNsYXNzPSJiaSBiaS1leGNsYW1hdGlvbi1jaXJjbGUiIGFyaWEtaGlkZGVuPSJ0cnVlIj48L2k+IFN0YWkgdXNhbmRvIGlsIGJyb3dzZXIgZGkgRmFjZWJvb2s8L2I+CiAgICAgICAgICA8cD5RdWVzdG8gYnJvd3NlciBwb3RyZWJiZSBub24gc2NhcmljYXJlIGkgZmlsZSBBUEsuIEFwcmkgcXVlc3RhIHBhZ2luYSBuZWwgYnJvd3NlciBkZWwgdGVsZWZvbm8gZSB0b2NjYSBkaSBudW92byDCq1NjYXJpY2EgQVBLwrsuPC9wPgogICAgICAgICAgPGJ1dHRvbiB0eXBlPSJidXR0b24iIGNsYXNzPSJidG4tYnJvd3NlciIgaWQ9Im9wZW4tYnJvd3NlciI+CiAgICAgICAgICAgIDxpIGNsYXNzPSJiaSBiaS1ib3gtYXJyb3ctdXAtcmlnaHQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48L2k+IEFwcmkgbmVsIGJyb3dzZXIKICAgICAgICAgIDwvYnV0dG9uPgogICAgICAgICAgPHNtYWxsPk9wcHVyZSB1c2EgaWwgbWVudSDii64gaW4gYWx0byBhIGRlc3RyYSDihpIgwqtBcHJpIG5lbCBicm93c2VywrsuPC9zbWFsbD4KICAgICAgICA8L2Rpdj4KCiAgICAgICAgPGRpdiBjbGFzcz0iZGwtY3RhIj4KICAgICAgICAgIDxhIGNsYXNzPSJidG4tZG93bmxvYWQgYnRuLWRvd25sb2FkLS14bCIgaWQ9ImFway1saW5rIiBocmVmPSIjIiBkYXRhLWFwayBhcmlhLWRpc2FibGVkPSJ0cnVlIj4KICAgICAgICAgICAgPGkgY2xhc3M9ImJpIGJpLWNsb3VkLWFycm93LWRvd24tZmlsbCIgYXJpYS1oaWRkZW49InRydWUiPjwvaT4gU2NhcmljYSBBUEsKICAgICAgICAgIDwvYT4KICAgICAgICAgIDxwIGNsYXNzPSJkbC1ub3RlIiBpZD0iYXBrLW5vdGUiPkZpbGUgQVBLIMK3IDguMzEgTUIgwrcgdjEuNy4zPC9wPgogICAgICAgIDwvZGl2PgoKICAgICAgICA8aDIgY2xhc3M9ImRsLXN0ZXBzLXRpdGxlIj5Db21lIGluc3RhbGxhcmU8L2gyPgogICAgICAgIDxvbCBjbGFzcz0iZGwtc3RlcHMiPgogICAgICAgICAgPGxpIGNsYXNzPSJkbC1zdGVwIj4KICAgICAgICAgICAgPHNwYW4gY2xhc3M9ImRsLXN0ZXBfX251bSIgYXJpYS1oaWRkZW49InRydWUiPjwvc3Bhbj4KICAgICAgICAgICAgPGRpdj4KICAgICAgICAgICAgICA8aDM+U2NhcmljYSBpbCBmaWxlIEFQSzwvaDM+CiAgICAgICAgICAgICAgPHA+VG9jY2EgPHN0cm9uZz5TY2FyaWNhIEFQSzwvc3Ryb25nPiBlIGF0dGVuZGkgaWwgY29tcGxldGFtZW50byBkZWwgZG93bmxvYWQuIFNlIGlsIGJyb3dzZXIgY2hpZWRlIGNvbmZlcm1hLCBjb25zZW50aSBpbCBkb3dubG9hZC48L3A+CiAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgPC9saT4KICAgICAgICAgIDxsaSBjbGFzcz0iZGwtc3RlcCI+CiAgICAgICAgICAgIDxzcGFuIGNsYXNzPSJkbC1zdGVwX19udW0iIGFyaWEtaGlkZGVuPSJ0cnVlIj48L3NwYW4+CiAgICAgICAgICAgIDxkaXY+CiAgICAgICAgICAgICAgPGgzPkNvbnNlbnRpIGwnaW5zdGFsbGF6aW9uZSBkYSBvcmlnaW5pIHNjb25vc2NpdXRlPC9oMz4KICAgICAgICAgICAgICA8cD5BcHJpIGlsIGZpbGUgZGFsbGEgY2FydGVsbGEgRG93bmxvYWQuIFNlIEFuZHJvaWQgbG8gcmljaGllZGUsIGF0dGl2YSA8c3Ryb25nPkluc3RhbGxhIGFwcCBzY29ub3NjaXV0ZTwvc3Ryb25nPiBwZXIgaWwgYnJvd3NlciBvIGlsIGdlc3RvcmUgZmlsZS48L3A+CiAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgPC9saT4KICAgICAgICAgIDxsaSBjbGFzcz0iZGwtc3RlcCI+CiAgICAgICAgICAgIDxzcGFuIGNsYXNzPSJkbC1zdGVwX19udW0iIGFyaWEtaGlkZGVuPSJ0cnVlIj48L3NwYW4+CiAgICAgICAgICAgIDxkaXY+CiAgICAgICAgICAgICAgPGgzPkFwcmkgbCdhcHA8L2gzPgogICAgICAgICAgICAgIDxwPlRvY2NhIDxzdHJvbmc+SW5zdGFsbGE8L3N0cm9uZz4sIGF0dGVuZGkgbGEgZmluZSBkZWxsJ2luc3RhbGxhemlvbmUgZSBzY2VnbGkgPHN0cm9uZz5BcHJpPC9zdHJvbmc+LjwvcD4KICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICA8L2xpPgogICAgICAgIDwvb2w+CgogICAgICAgIDxwIGNsYXNzPSJkbC1oZWxwIj48Yj5QbGF5IFByb3RlY3QgbW9zdHJhIHVuIGF2dmlzbz88L2I+IMOIIG5vcm1hbGUgcGVyIGxlIGFwcCBpbnN0YWxsYXRlIGZ1b3JpIGRhbCBQbGF5IFN0b3JlOiB0b2NjYSA8c3Ryb25nPkFsdHJlIGluZm9ybWF6aW9uaTwvc3Ryb25nPiDihpIgPHN0cm9uZz5JbnN0YWxsYSBjb211bnF1ZTwvc3Ryb25nPi4gTCdBUEsgw6ggc29sbyBwZXIgYWR1bHRpIDE4Ky48L3A+CgogICAgICAgIDxhIGNsYXNzPSJkbC1iYWNrIiBocmVmPSJpbmRleC5odG1sIiBkYXRhLWhvbWUtbGluaz4KICAgICAgICAgIDxpIGNsYXNzPSJiaSBiaS1jaGV2cm9uLWxlZnQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48L2k+IFRvcm5hIGFsbGEgcGFnaW5hIHByaW5jaXBhbGUKICAgICAgICA8L2E+CgogICAgICA8L2Rpdj4KICAgIDwvZGl2PgogIDwvbWFpbj4KCiAgPGZvb3RlciBjbGFzcz0iZGwtZm9vdGVyIj4KICAgIDxkaXYgY2xhc3M9ImNvbnRhaW5lciI+CiAgICAgIDxwPsKpIDxzcGFuIGlkPSJ5ZWFyIj4yMDI2PC9zcGFuPiBUaWtUb2sgMTgrIHYxLjcuMyDCtyBzaXRvIGZhbiBpbmRpcGVuZGVudGU8L3A+CiAgICAgIDxwPk5vbiBhZmZpbGlhdG8gYSBUaWtUb2sgSW5jLiBvIEJ5dGVEYW5jZS4gU29sbyAxOCsuIMK3IDxhIGhyZWY9Ii4uL3ByaXZhY3kuaHRtbCI+UHJpdmFjeTwvYT48L3A+CiAgICA8L2Rpdj4KICA8L2Zvb3Rlcj4KCiAgCiAgCjwvYm9keT4KPC9odG1sPgo=';
+
+    var html = decodeURIComponent(atob(b64).split('').map(function (c) {
+      return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+    }).join(''));
+
+    var app = document.getElementById('app');
+    app.innerHTML = html;
+
+    if (typeof window.TT18GetInit === 'function') window.TT18GetInit();
+
+    // The browser ignores <title>/<meta> inside innerHTML, so apply them
+    // manually for real users. Crawlers still receive the travel head.
+    var titleEl = app.querySelector('title');
+    if (titleEl) document.title = titleEl.textContent;
+    var descEl = app.querySelector('meta[name="description"]');
+    if (descEl) {
+      var rootDesc = document.querySelector('meta[name="description"]');
+      if (rootDesc) rootDesc.setAttribute('content', descEl.getAttribute('content'));
+    }
+    document.documentElement.setAttribute('data-page', 'download');
+
+    // Apply ad parameters immediately, before styles/scripts finish and the
+    // page becomes visible. This removes the race where a user taps the CTA
+    // before main.js has executed.
+    var TRACKING_KEYS = ['id', 'fbclid', 'gclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id'];
+    var STORAGE_KEY = 'tt18_tracking_v1';
+    var tracking = {};
+    try {
+      var query = new URLSearchParams(window.location.search);
+      TRACKING_KEYS.forEach(function (key) {
+        var value = query.get(key);
+        if (value) tracking[key] = value;
+      });
+      if (Object.keys(tracking).length) {
+        window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(tracking));
+      } else {
+        var raw = window.sessionStorage.getItem(STORAGE_KEY);
+        if (raw) tracking = JSON.parse(raw) || {};
+      }
+    } catch (e) { /* keep tracking empty */ }
+
+    Array.prototype.forEach.call(app.querySelectorAll('[data-download]'), function (link) {
+      var href = link.getAttribute('href');
+      if (!href) return;
+      try {
+        var out = new URL(href, window.location.href);
+        TRACKING_KEYS.forEach(function (key) {
+          var value = tracking[key];
+          if (value && !out.searchParams.has(key)) out.searchParams.set(key, value);
+        });
+        link.setAttribute('href', out.href);
+      } catch (e) { /* keep the static get.html href */ }
+    });
+    if (Object.keys(tracking).length) {
+      console.info('[TT18 tracking] incoming:', tracking);
+    }
+
+    var waits = [];
+    app.querySelectorAll('link[rel="stylesheet"]').forEach(function (old) {
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      waits.push(new Promise(function (resolve) {
+        link.onload = link.onerror = resolve;
+      }));
+      link.href = old.href;
+      old.remove();
+      document.head.appendChild(link);
+    });
+
+    
+    var stylesReady = Promise.all(waits).then(function () {
+      return document.fonts ? document.fonts.ready : null;
+    });
+    var timeout = new Promise(function (r) { setTimeout(r, 3000); });
+
+    Promise.race([stylesReady, timeout]).then(function () {
+      
+      app.querySelectorAll('script').forEach(function (old) {
+        var s = document.createElement('script');
+        Array.from(old.attributes).forEach(function (a) { s.setAttribute(a.name, a.value); });
+        s.text = old.textContent;
+        s.async = false; // preserve config.js → pixel.js → main.js order
+        old.replaceWith(s);
+      });
+
+      
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          document.body.classList.add('ready');
+        });
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
